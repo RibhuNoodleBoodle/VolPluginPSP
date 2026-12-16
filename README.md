@@ -1,6 +1,6 @@
 # VolPluginPSP
 
-A lightweight PSP XMB (VSH) plugin for **6.61 PRO-C Infinite** that lets you control volume and screen brightness using the D-Pad while on the base XMB screen.
+A lightweight PSP XMB (VSH) plugin (only tested in **6.61 PRO-C Infinite**) that lets you control volume and screen brightness using the D-Pad while on the base XMB screen.
 
 ## Features
 
