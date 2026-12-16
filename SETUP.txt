@@ -1,0 +1,34 @@
+VolPluginPSP - Local PSPSDK Setup & Build Guide (Ubuntu/Linux)
+================================================================
+
+Prompt / instructions to set up PSPSDK and all dependencies inside this folder:
+
+1. Download and extract the latest prebuilt PSPSDK (pspdev) into ./pspdev:
+   wget https://github.com/pspdev/pspdev/releases/latest/download/pspdev-ubuntu-latest-x86_64.tar.gz
+   tar -xzf pspdev-ubuntu-latest-x86_64.tar.gz
+   rm pspdev-ubuntu-latest-x86_64.tar.gz
+
+2. Install local dependencies (if cmake / system libs are missing, without sudo):
+   mkdir -p deps/.debs deps/root
+   (cd deps/.debs && apt-get download cmake cmake-data librhash1)
+   for d in deps/.debs/*.deb; do dpkg-deb -x "$d" deps/root; done
+   rm -rf deps/.debs
+
+   (If running on another distro and ldd on pspdev/bin/* reports missing shared
+   libs, install or extract libusb-1.0, libncursesw6, libgmp10, libmpfr6,
+   libarchive13, libreadline8, etc. into deps/root/usr/lib/x86_64-linux-gnu.)
+
+3. Load the local environment and build vol_xmb.prx:
+   source ./env.sh
+   make
+
+4. Install on PSP (6.61 PRO-C Infinite):
+   - Copy vol_xmb.prx to ms0:/seplugins/vol_xmb.prx (or ef0:/seplugins/vol_xmb.prx on PSP Go)
+   - Add to seplugins/vsh.txt:
+       ms0:/seplugins/vol_xmb.prx 1
+   - Reset VSH from the PRO VSH Menu.
+
+5. Controls (Base XMB Screen Only):
+   - HOME (PlayStation button): Toggle Volume Control Mode ON/OFF
+   - D-pad Left / Right: Volume Down / Up (hold 5s for Full Mute / Full Volume)
+   - D-pad Up / Down: Brightness Down / Up (10% - 100%)

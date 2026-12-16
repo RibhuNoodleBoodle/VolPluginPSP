@@ -1,0 +1,7 @@
+# Local toolchain & dependencies (not tracked)
+pspdev/
+deps/
+
+# Build intermediates
+*.o
+*.elf
